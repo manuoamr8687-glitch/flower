@@ -1,281 +1,67 @@
 <!doctype html>
 <html lang="hi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff4f5">
-  <title>Phoolon Wali Duniya 🌹</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phoolon Wali Duniya</title>
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #593948;
-      --rose: #d94f74;
-      --pink: #f8cbd5;
-      --cream: #fffaf3;
-      --leaf: #5c9b70;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-      color: var(--ink);
-      background: linear-gradient(180deg, #fff4f5 0%, #fff8f1 52%, #e8f4e3 100%);
-      font-family: "Trebuchet MS", "Noto Sans Devanagari", system-ui, sans-serif;
-    }
-    button { font: inherit; }
-    .page { min-height: 100vh; display: flex; flex-direction: column; }
-    .intro { position: relative; z-index: 2; text-align: center; padding: 38px 18px 0; }
-    .eyebrow { margin: 0 0 8px; color: #b15a73; letter-spacing: .14em; font-size: .78rem; text-transform: uppercase; }
-    h1 { margin: 0; color: #9c3d5d; font-family: Georgia, "Noto Serif Devanagari", serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 600; }
-    .subtitle { margin: 10px auto 0; max-width: 580px; color: #795a67; font-size: clamp(.95rem, 2vw, 1.1rem); line-height: 1.7; }
-    .garden {
-      position: relative;
-      flex: 1;
-      min-height: 500px;
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      overflow: hidden;
-      isolation: isolate;
-    }
-    .sun-glow { position: absolute; width: 260px; height: 260px; top: 18px; right: 12%; border-radius: 50%; background: #ffe4ba; opacity: .46; filter: blur(2px); z-index: -1; }
-    .hill { position: absolute; bottom: -155px; width: 78%; height: 290px; border-radius: 50% 50% 0 0; background: linear-gradient(180deg, #b8d7a8, #8fbd83); z-index: -1; }
-    .hill.one { left: -18%; transform: rotate(-5deg); }
-    .hill.two { right: -24%; bottom: -178px; background: linear-gradient(180deg, #d0e3b2, #a4ca8b); transform: rotate(5deg); }
-    .grass { position: absolute; inset: auto 0 0; height: 100px; background: linear-gradient(180deg, #9fc887, #78ad70); z-index: -1; }
-    .flower {
-      position: absolute;
-      bottom: 38px;
-      width: var(--size, 112px);
-      height: 220px;
-      transform-origin: bottom center;
-      animation: sway 4.5s ease-in-out infinite alternate;
-    }
-    .flower .stem { position: absolute; bottom: 0; left: 50%; width: 7px; height: 128px; border-radius: 8px; background: linear-gradient(90deg, #43845d, #79ad69); transform: translateX(-50%); }
-    .flower .leaf { position: absolute; bottom: 75px; left: 50%; width: 43px; height: 20px; background: #5f9b68; border-radius: 100% 0 100% 0; transform: rotate(-25deg); }
-    .flower .leaf.right { bottom: 103px; transform: translateX(-100%) rotate(25deg) scaleX(-1); }
-    .bloom { position: absolute; top: 5px; left: 50%; width: 78px; height: 78px; transform: translateX(-50%); }
-    .petal { position: absolute; left: 29px; top: 2px; width: 21px; height: 39px; border-radius: 55% 55% 45% 45%; transform-origin: 50% 37px; background: linear-gradient(150deg, #ffabc1, #d83d6c); box-shadow: inset -3px -3px 7px #b93862aa; }
-    .petal:nth-child(2) { transform: rotate(45deg); }
-    .petal:nth-child(3) { transform: rotate(90deg); }
-    .petal:nth-child(4) { transform: rotate(135deg); }
-    .petal:nth-child(5) { transform: rotate(180deg); }
-    .petal:nth-child(6) { transform: rotate(225deg); }
-    .petal:nth-child(7) { transform: rotate(270deg); }
-    .petal:nth-child(8) { transform: rotate(315deg); }
-    .bloom.center { position: absolute; top: 28px; left: 50%; width: 22px; height: 22px; border-radius: 50%; transform: translateX(-50%); background: radial-gradient(circle at 35% 30%, #ffe29a, #e99435); box-shadow: 0 2px 6px #9f5039; }
-    .flower.gold .petal { background: linear-gradient(150deg, #ffe49a, #f3a342); box-shadow: inset -3px -3px 7px #cf792c88; }
-    .flower.lilac .petal { background: linear-gradient(150deg, #e6b6ed, #a65dbb); box-shadow: inset -3px -3px 7px #793a9688; }
-    .flower.small { --size: 88px; transform: scale(.82); }
-    .flower.f1 { left: 8%; --size: 110px; animation-delay: -.6s; }
-    .flower.f2 { left: 26%; --size: 92px; animation-delay: -2s; }
-    .flower.f3 { left: 48%; --size: 126px; animation-delay: -1.2s; }
-    .flower.f4 { right: 23%; --size: 96px; animation-delay: -2.7s; }
-    .flower.f5 { right: 5%; --size: 118px; animation-delay: -.3s; }
-    @keyframes sway { from { rotate: -3deg; } to { rotate: 3deg; } }
-
-    .butterfly {
-      --flight: 13s;
-      position: absolute;
-      left: -12%;
-      top: 30%;
-      width: 48px;
-      height: 42px;
-      z-index: 3;
-      animation: flutter var(--flight) ease-in-out infinite;
-      pointer-events: none;
-    }
-    .butterfly svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 3px #68475a44); }
-    .wing { transform-box: fill-box; transform-origin: center; animation: flap .24s ease-in-out infinite alternate; }
-    .wing.right { animation-delay: -.24s; }
-    @keyframes flap { from { transform: scaleY(.55); } to { transform: scaleY(1); } }
-    @keyframes flutter {
-      0% { left: -12%; top: 30%; transform: rotate(10deg) scale(.85); }
-      22% { left: 28%; top: 17%; transform: rotate(-8deg) scale(1); }
-      48% { left: 58%; top: 34%; transform: rotate(12deg) scale(.9); }
-      72% { left: 78%; top: 21%; transform: rotate(-10deg) scale(1.05); }
-      100% { left: 112%; top: 36%; transform: rotate(8deg) scale(.8); }
-    }
-    .b2 { --flight: 17s; top: 43%; animation-delay: -5s; transform: scale(.7); }
-    .b3 { --flight: 15s; top: 24%; animation-delay: -9s; transform: scale(.82); }
-    .b4 { --flight: 19s; top: 51%; animation-delay: -12s; transform: scale(.72); }
-    .b5 { --flight: 16s; top: 35%; animation-delay: -3s; transform: scale(.9); }
-    .carrier {
-      position: absolute;
-      z-index: 5;
-      left: -180px;
-      top: 40%;
-      width: 184px;
-      height: 112px;
-      animation: carrierFlight 18s ease-in-out infinite;
-    }
-    @keyframes carrierFlight {
-      0% { left: -190px; top: 39%; transform: rotate(5deg); }
-      24% { left: 22%; top: 17%; transform: rotate(-5deg); }
-      47% { left: 55%; top: 30%; transform: rotate(4deg); }
-      62% { left: 70%; top: 24%; transform: rotate(-3deg); }
-      70%, 82% { left: calc(78% - 25px); top: 40%; transform: rotate(0deg); }
-      100% { left: 110%; top: 34%; transform: rotate(5deg); }
-    }
-    .carrier .butterfly { left: 0; top: 26px; width: 49px; height: 43px; animation: none; }
-    .photo-tag {
-      position: absolute;
-      left: 49px;
-      top: 4px;
-      width: 96px;
-      height: 74px;
-      padding: 4px;
-      border: 0;
-      border-radius: 12px;
-      background: white;
-      box-shadow: 0 5px 16px #633a4c44;
-      cursor: pointer;
-      transform: rotate(-7deg);
-      transition: transform .2s, box-shadow .2s;
-      pointer-events: auto;
-    }
-    .photo-tag:hover, .photo-tag:focus-visible { transform: rotate(0) scale(1.12); box-shadow: 0 8px 22px #633a4c55; outline: 3px solid #ee9bb1; }
-    .photo-tag img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 8px; }
-    .hint { position: absolute; z-index: 6; left: 50%; bottom: 18px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 10px 16px; border: 1px solid #ffffffb8; border-radius: 999px; background: #fffaf0d9; color: #795465; box-shadow: 0 4px 16px #5d81552a; text-align: center; font-size: .9rem; backdrop-filter: blur(8px); }
-    .sound-toggle { position: fixed; z-index: 12; top: 16px; right: 16px; border: 1px solid #e8bdc9; border-radius: 999px; background: #fffaf2e8; color: #93465f; padding: 10px 15px; cursor: pointer; box-shadow: 0 4px 14px #69425318; }
-    .sound-toggle:hover { background: white; }
-    .upload { position: fixed; z-index: 12; top: 16px; left: 16px; border: 1px solid #e8bdc9; border-radius: 999px; background: #fffaf2e8; color: #93465f; padding: 10px 15px; cursor: pointer; box-shadow: 0 4px 14px #69425318; }
-    .upload:hover { background: white; }
-    #photoInput { display: none; }
-    .modal { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 22px; background: #34202bbd; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
-    .modal.open { opacity: 1; visibility: visible; }
-    .modal-card { position: relative; width: min(660px, 94vw); padding: 14px 14px 20px; border-radius: 24px; background: #fffaf5; box-shadow: 0 24px 80px #170e15aa; transform: scale(.88) translateY(14px); transition: transform .28s; text-align: center; }
-    .modal.open .modal-card { transform: scale(1) translateY(0); }
-    .modal-card img { display: block; width: 100%; max-height: 68vh; object-fit: contain; border-radius: 15px; background: #f8e8e5; }
-    .modal-card p { margin: 13px 10px 0; color: #91475e; font-family: Georgia, serif; font-size: 1.1rem; }
-    .close { position: absolute; top: 22px; right: 22px; width: 38px; height: 38px; border: 0; border-radius: 50%; color: #713e51; background: #fff; font-size: 1.4rem; cursor: pointer; box-shadow: 0 2px 10px #0002; }
-    @media (max-width: 600px) {
-      .intro { padding-top: 78px; }
-      .garden { min-height: 510px; }
-      .flower.f1 { left: -3%; }
-      .flower.f2 { left: 19%; }
-      .flower.f3 { left: 39%; }
-      .flower.f4 { right: 17%; }
-      .flower.f5 { right: -8%; }
-      .carrier { transform: scale(.82); transform-origin: left center; }
-      .hint { bottom: 12px; font-size: .8rem; }
-      .upload, .sound-toggle { top: 12px; padding: 9px 11px; font-size: .82rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
-    }
+    *{box-sizing:border-box}html,body{height:100%;margin:0}body{overflow:hidden;font-family:Georgia,"Times New Roman",serif;color:#fff}
+    .scene{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(#ffecd9 0%,#b9d6ce 48%,#8aaf78 49%,#6e9557 100%)}
+    .sun{position:absolute;width:150px;height:150px;left:10%;top:9%;border-radius:50%;background:#fff2bd;box-shadow:0 0 50px 25px rgba(255,238,170,.65)}
+    .cloud{position:absolute;width:180px;height:45px;border-radius:50%;background:rgba(255,255,255,.65);filter:blur(1px)}.cloud:before,.cloud:after{content:"";position:absolute;border-radius:50%;background:inherit}.cloud:before{width:75px;height:75px;left:30px;bottom:0}.cloud:after{width:95px;height:95px;right:18px;bottom:-8px}.c1{top:15%;right:8%;transform:scale(.8)}.c2{top:24%;left:28%;transform:scale(.5);opacity:.7}
+    .hills{position:absolute;left:-5%;right:-5%;bottom:25%;height:35%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 70% 100%,#91ad82 0 20%,transparent 21%),linear-gradient(145deg,#718e69,#a7bd91);box-shadow:0 -20px 40px rgba(91,124,82,.15)}
+    .grass{position:absolute;left:0;right:0;bottom:-5px;height:36%;background:linear-gradient(160deg,#a0bd72 0,#668a48 62%,#4f713b 100%);clip-path:polygon(0 18%,16% 10%,31% 19%,48% 8%,66% 20%,83% 7%,100% 15%,100% 100%,0 100%)}
+    .title{position:absolute;z-index:20;left:50%;top:7%;transform:translateX(-50%);text-align:center;text-shadow:0 3px 12px rgba(73,55,49,.25)}.title h1{margin:0;font-size:clamp(38px,6vw,74px);font-weight:500;letter-spacing:2px}.title p{margin:12px 0;font-size:clamp(14px,1.7vw,22px);opacity:.95}
+    .butterfly{position:absolute;z-index:12;width:65px;height:50px;animation:fly 16s linear infinite;filter:drop-shadow(0 6px 4px rgba(55,69,45,.25))}.butterfly .left,.butterfly .right{position:absolute;width:31px;height:38px;top:3px;border-radius:65% 35% 70% 30%;transform-origin:right center;animation:flap .18s ease-in-out infinite alternate}.butterfly .left{left:2px;background:linear-gradient(135deg,#f8b3cb,#bc4d73)}.butterfly .right{right:2px;transform-origin:left center;background:linear-gradient(225deg,#fbd58d,#d98943)}.butterfly:after{content:"";position:absolute;width:6px;height:40px;left:29px;top:7px;border-radius:50%;background:#4d392f}.b1{left:-8%;top:28%;animation-delay:-3s}.b2{left:-8%;top:38%;animation-delay:-8s;transform:scale(.7)}.b3{left:-8%;top:48%;animation-delay:-12s;transform:scale(.85)}.b4{left:-8%;top:20%;animation-delay:-15s;transform:scale(.55)}
+    @keyframes fly{0%{left:-10%;top:28%;transform:rotate(-8deg)}25%{left:25%;top:18%;transform:rotate(12deg)}50%{left:52%;top:35%;transform:rotate(-8deg)}75%{left:78%;top:21%;transform:rotate(8deg)}100%{left:110%;top:32%;transform:rotate(-5deg)}}@keyframes flap{to{transform:rotateY(55deg) scaleX(.7)}}
+    .butterfly-photo{position:absolute;z-index:14;width:210px;height:150px;left:-240px;top:31%;animation:carry 24s ease-in-out infinite}.butterfly-photo .small-butterfly{position:absolute;width:55px;height:44px;left:-12px;bottom:-5px}.butterfly-photo .small-butterfly .left,.butterfly-photo .small-butterfly .right{width:27px;height:34px}.photo-frame{position:absolute;width:150px;height:112px;left:38px;top:0;padding:7px;background:#fff;border:1px solid rgba(111,76,63,.15);border-radius:4px;box-shadow:0 10px 25px rgba(74,66,49,.28);transform:rotate(-5deg);cursor:pointer}.photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:2px}.photo-frame:hover{transform:rotate(0) scale(1.06)}
+    @keyframes carry{0%{left:-240px;top:38%}20%{left:18%;top:28%}42%{left:43%;top:36%}62%{left:68%;top:25%}78%{left:72%;top:55%}100%{left:110%;top:35%}}
+    .garden{position:absolute;z-index:8;left:0;right:0;bottom:0;height:42%}.flower{position:absolute;bottom:4%;width:180px;height:360px;transform-origin:bottom center;animation:sway 5s ease-in-out infinite alternate}.flower.f1{left:7%;transform:scale(.9)}.flower.f2{left:26%;bottom:-2%;transform:scale(.65);animation-delay:-2s}.flower.f3{left:46%;transform:scale(.78);animation-delay:-1s}.flower.f4{right:24%;bottom:-1%;transform:scale(.68);animation-delay:-3s}.flower.f5{right:5%;transform:scale(.92);animation-delay:-.5s}.flower.f6{left:36%;bottom:-8%;transform:scale(.48);animation-delay:-4s}
+    .stem{position:absolute;bottom:0;left:50%;width:12px;height:230px;border-radius:50%;background:linear-gradient(90deg,#3e6d3e,#79a85f,#355a35);transform:translateX(-50%);box-shadow:inset 3px 0 5px rgba(255,255,255,.15)}.stem:before,.stem:after{content:"";position:absolute;width:80px;height:35px;background:linear-gradient(145deg,#74a65b,#3d703d);border-radius:100% 0 100% 0}.stem:before{left:-70px;top:115px;transform:rotate(15deg)}.stem:after{right:-70px;top:155px;transform:scaleX(-1) rotate(15deg)}
+    .rose{position:absolute;left:50%;top:0;width:150px;height:150px;transform:translateX(-50%);filter:drop-shadow(0 12px 8px rgba(54,59,35,.24))}.petal{position:absolute;left:50%;top:50%;width:72px;height:95px;margin:-48px;border-radius:70% 70% 55% 55%;background:linear-gradient(135deg,#ef9bac 5%,#cf4d6b 45%,#9f2b48 100%);transform-origin:50% 70%;box-shadow:inset 8px 5px 12px rgba(255,210,218,.45),inset -8px -5px 12px rgba(112,20,50,.25)}.petal:nth-child(1){transform:translate(-50%,-45%) rotate(0deg) scale(.92)}.petal:nth-child(2){transform:translate(-50%,-45%) rotate(60deg) scale(.92)}.petal:nth-child(3){transform:translate(-50%,-45%) rotate(120deg) scale(.92)}.petal:nth-child(4){transform:translate(-50%,-45%) rotate(180deg) scale(.92)}.petal:nth-child(5){transform:translate(-50%,-45%) rotate(240deg) scale(.92)}.petal:nth-child(6){transform:translate(-50%,-45%) rotate(300deg) scale(.92)}.rose:after{content:"";position:absolute;width:58px;height:58px;left:46px;top:46px;border-radius:55% 45% 60% 40%;background:radial-gradient(circle at 35% 35%,#ffc0ca,#c13d5a 70%,#8f1e3b);box-shadow:0 0 12px rgba(112,24,48,.35)}
+    .flower.yellow .petal{background:linear-gradient(135deg,#ffe39a,#dfa44d,#b77b2f)}.flower.yellow .rose:after{background:radial-gradient(circle at 35% 35%,#fff1bc,#d89d3e 70%,#a86720)}.flower.purple .petal{background:linear-gradient(135deg,#ddb3e8,#9b65b2,#713f86)}.flower.purple .rose:after{background:radial-gradient(circle at 35% 35%,#efcaf7,#9c64b0 70%,#663678)}
+    @keyframes sway{from{margin-left:-7px;rotate:-2deg}to{margin-left:7px;rotate:2deg}}
+    .controls{position:absolute;z-index:30;top:24px;left:24px;display:flex;gap:10px}.controls button{border:1px solid rgba(255,255,255,.7);border-radius:30px;padding:11px 16px;background:rgba(255,255,255,.72);color:#6a4350;box-shadow:0 5px 15px rgba(75,60,50,.12);cursor:pointer;backdrop-filter:blur(8px)}#photoInput{display:none}
+    .modal{position:absolute;z-index:50;inset:0;display:grid;place-items:center;background:rgba(45,34,31,.72);opacity:0;visibility:hidden;transition:.25s}.modal.open{opacity:1;visibility:visible}.modal-card{width:min(720px,88vw);padding:12px;border-radius:8px;background:#fff;box-shadow:0 25px 80px rgba(20,15,12,.45);transform:scale(.9);transition:.25s}.modal.open .modal-card{transform:scale(1)}.modal-card img{display:block;width:100%;max-height:70vh;object-fit:contain}.modal-card p{text-align:center;color:#74515a;margin:10px}.close{position:absolute;right:20px;top:16px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#6f4d58;font-size:26px;cursor:pointer}
+    @media(max-width:700px){.title{top:9%}.title h1{font-size:38px}.title p{max-width:300px}.controls{top:12px;left:12px}.controls button{font-size:12px;padding:8px 10px}.flower{transform-origin:bottom center}.flower.f1{left:-4%;transform:scale(.55)}.flower.f2{left:15%;transform:scale(.42)}.flower.f3{left:38%;transform:scale(.48)}.flower.f4{right:14%;transform:scale(.42)}.flower.f5{right:-8%;transform:scale(.55)}.sun{width:100px;height:100px}}
   </style>
 </head>
 <body>
-  <main class="page">
-    <button class="upload" id="uploadButton" type="button" aria-label="Apni photo chunein">📷 Apni photo lagayein</button>
-    <input id="photoInput" type="file" accept="image/*">
-    <button class="sound-toggle" id="soundButton" type="button" aria-pressed="false">🔈 Music chalu karein</button>
-    <header class="intro">
-      <p class="eyebrow">A little garden made with love</p>
-      <h1>Phoolon Wali Duniya 🌹</h1>
-      <p class="subtitle">Gulabon ke beech udti titliyon ko dekho… tasveer wali titli par click karo aur ek pyari si dhun suno. 💗</p>
-    </header>
-    <section class="garden" aria-label="Gulabon aur udti titliyon ka animated garden">
-      <div class="sun-glow"></div><div class="hill one"></div><div class="hill two"></div><div class="grass"></div>
-      <div class="flower f1" aria-hidden="true"><div class="stem"></div><i class="leaf"></i><i class="leaf right"></i><div class="bloom"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="bloom center"></i></div></div>
-      <div class="flower f2 gold small" aria-hidden="true"><div class="stem"></div><i class="leaf"></i><i class="leaf right"></i><div class="bloom"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="bloom center"></i></div></div>
-      <div class="flower f3 lilac" aria-hidden="true"><div class="stem"></div><i class="leaf"></i><i class="leaf right"></i><div class="bloom"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="bloom center"></i></div></div>
-      <div class="flower f4 gold" aria-hidden="true"><div class="stem"></div><i class="leaf"></i><i class="leaf right"></i><div class="bloom"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="bloom center"></i></div></div>
-      <div class="flower f5" aria-hidden="true"><div class="stem"></div><i class="leaf"></i><i class="leaf right"></i><div class="bloom"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="bloom center"></i></div></div>
+  <main class="scene">
+    <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="hills"></div><div class="grass"></div>
+    <header class="title"><h1>Phoolon Wali Duniya</h1><p>Ek pyaari si duniya gulabon aur udti titliyon ke naam</p></header>
+    <div class="controls"><button id="uploadButton">📷 Photo lagayein</button><input id="photoInput" type="file" accept="image/*"><button id="soundButton">♫ Music chalu karein</button></div>
 
-      <div class="butterfly b1" aria-hidden="true"><svg viewBox="0 0 60 48"><g fill="#f18ab0"><path class="wing" d="M29 23C12 0 1 5 5 19c3 9 14 11 24 8z"/><path class="wing" d="M29 26C11 25 7 39 15 43c7 3 12-4 16-14z"/></g><g fill="#ffd174"><path class="wing right" d="M31 23C48 0 59 5 55 19c-3 9-14 11-24 8z"/><path class="wing right" d="M31 26c18-1 22 13 14 17-7 3-12-4-16-14z"/></g><path d="M30 16q-6-10-10-7m10 7q6-10 10-7M30 18v15" fill="none" stroke="#57374b" stroke-width="2" stroke-linecap="round"/></svg></div>
-      <div class="butterfly b2" aria-hidden="true"><svg viewBox="0 0 60 48"><g fill="#a68ae8"><path class="wing" d="M29 23C12 0 1 5 5 19c3 9 14 11 24 8z"/><path class="wing" d="M29 26C11 25 7 39 15 43c7 3 12-4 16-14z"/></g><g fill="#f6a8cc"><path class="wing right" d="M31 23C48 0 59 5 55 19c-3 9-14 11-24 8z"/><path class="wing right" d="M31 26c18-1 22 13 14 17-7 3-12-4-16-14z"/></g><path d="M30 16q-6-10-10-7m10 7q6-10 10-7M30 18v15" fill="none" stroke="#57374b" stroke-width="2" stroke-linecap="round"/></svg></div>
-      <div class="butterfly b3" aria-hidden="true"><svg viewBox="0 0 60 48"><g fill="#6fc5bc"><path class="wing" d="M29 23C12 0 1 5 5 19c3 9 14 11 24 8z"/><path class="wing" d="M29 26C11 25 7 39 15 43c7 3 12-4 16-14z"/></g><g fill="#f7c96c"><path class="wing right" d="M31 23C48 0 59 5 55 19c-3 9-14 11-24 8z"/><path class="wing right" d="M31 26c18-1 22 13 14 17-7 3-12-4-16-14z"/></g><path d="M30 16q-6-10-10-7m10 7q6-10 10-7M30 18v15" fill="none" stroke="#57374b" stroke-width="2" stroke-linecap="round"/></svg></div>
-      <div class="butterfly b4" aria-hidden="true"><svg viewBox="0 0 60 48"><g fill="#f6b360"><path class="wing" d="M29 23C12 0 1 5 5 19c3 9 14 11 24 8z"/><path class="wing" d="M29 26C11 25 7 39 15 43c7 3 12-4 16-14z"/></g><g fill="#e987a9"><path class="wing right" d="M31 23C48 0 59 5 55 19c-3 9-14 11-24 8z"/><path class="wing right" d="M31 26c18-1 22 13 14 17-7 3-12-4-16-14z"/></g><path d="M30 16q-6-10-10-7m10 7q6-10 10-7M30 18v15" fill="none" stroke="#57374b" stroke-width="2" stroke-linecap="round"/></svg></div>
-      <div class="butterfly b5" aria-hidden="true"><svg viewBox="0 0 60 48"><g fill="#8ac778"><path class="wing" d="M29 23C12 0 1 5 5 19c3 9 14 11 24 8z"/><path class="wing" d="M29 26C11 25 7 39 15 43c7 3 12-4 16-14z"/></g><g fill="#e99ed4"><path class="wing right" d="M31 23C48 0 59 5 55 19c-3 9-14 11-24 8z"/><path class="wing right" d="M31 26c18-1 22 13 14 17-7 3-12-4-16-14z"/></g><path d="M30 16q-6-10-10-7m10 7q6-10 10-7M30 18v15" fill="none" stroke="#57374b" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="butterfly b1"><i class="left"></i><i class="right"></i></div><div class="butterfly b2"><i class="left"></i><i class="right"></i></div><div class="butterfly b3"><i class="left"></i><i class="right"></i></div><div class="butterfly b4"><i class="left"></i><i class="right"></i></div>
 
-      <div class="carrier" aria-label="Tasveer le jaati titli; tasveer par click karein">
-        <div class="butterfly" aria-hidden="true"><svg viewBox="0 0 60 48"><g fill="#ed77a6"><path class="wing" d="M29 23C12 0 1 5 5 19c3 9 14 11 24 8z"/><path class="wing" d="M29 26C11 25 7 39 15 43c7 3 12-4 16-14z"/></g><g fill="#ffc95e"><path class="wing right" d="M31 23C48 0 59 5 55 19c-3 9-14 11-24 8z"/><path class="wing right" d="M31 26c18-1 22 13 14 17-7 3-12-4-16-14z"/></g><path d="M30 16q-6-10-10-7m10 7q6-10 10-7M30 18v15" fill="none" stroke="#57374b" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <button class="photo-tag" id="photoButton" type="button" aria-label="Tasveer ko bada dekhein aur music sunen"><img id="smallPhoto" alt="Gulabi shaam ka pyara sa nazara"></button>
-      </div>
-      <p class="hint">🦋 Titli phool par aaye to uski tasveer par click karein</p>
+    <section class="garden">
+      <div class="flower f1"><div class="stem"></div><div class="rose"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div></div>
+      <div class="flower yellow f2"><div class="stem"></div><div class="rose"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div></div>
+      <div class="flower purple f3"><div class="stem"></div><div class="rose"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div></div>
+      <div class="flower yellow f4"><div class="stem"></div><div class="rose"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div></div>
+      <div class="flower f5"><div class="stem"></div><div class="rose"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div></div>
+      <div class="flower purple f6"><div class="stem"></div><div class="rose"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div></div>
     </section>
+
+    <div class="butterfly-photo"><div class="photo-frame" id="photoButton"><img id="smallPhoto" alt="Khaas tasveer"></div><div class="small-butterfly butterfly"><i class="left"></i><i class="right"></i></div></div>
   </main>
 
-  <div class="modal" id="photoModal" role="dialog" aria-modal="true" aria-label="Badi tasveer" aria-hidden="true">
-    <div class="modal-card">
-      <button class="close" id="closeButton" type="button" aria-label="Band karein">×</button>
-      <img id="largePhoto" alt="Aapki khaas tasveer">
-      <p>Phoolon aur titliyon ke naam ek pyaari si yaad 🌷</p>
-    </div>
-  </div>
-  <script>
-    // A tiny, locally generated illustration is used until the visitor chooses a photo.
-    const defaultPicture = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f9c5d0"/><stop offset=".62" stop-color="#ffdcae"/><stop offset="1" stop-color="#a9d2a0"/></linearGradient><radialGradient id="sun"><stop stop-color="#fff5c3"/><stop offset="1" stop-color="#ffd080"/></radialGradient></defs><rect width="700" height="500" fill="url(#sky)"/><circle cx="510" cy="150" r="68" fill="url(#sun)"/><path d="M0 355 Q150 280 300 350T700 320V500H0" fill="#9bc890"/><path d="M0 410 Q190 330 380 405T700 375V500H0" fill="#6da477"/><g fill="#fff1ec" opacity=".8"><circle cx="120" cy="118" r="34"/><circle cx="155" cy="112" r="43"/><circle cx="190" cy="125" r="30"/><circle cx="345" cy="82" r="24"/><circle cx="374" cy="76" r="31"/><circle cx="402" cy="89" r="22"/></g><g stroke="#527c57" stroke-width="8" fill="none"><path d="M155 500V320m150 180V348m200 152V330m90 170V360"/></g><g fill="#db5277"><circle cx="155" cy="300" r="24"/><circle cx="137" cy="294" r="19"/><circle cx="173" cy="294" r="19"/><circle cx="155" cy="278" r="18"/><circle cx="155" cy="315" r="17"/></g><g fill="#ffe4a0"><circle cx="305" cy="330" r="21"/><circle cx="287" cy="325" r="17"/><circle cx="323" cy="325" r="17"/><circle cx="305" cy="312" r="16"/><circle cx="305" cy="343" r="16"/></g><g fill="#c877b3"><circle cx="505" cy="307" r="24"/><circle cx="487" cy="301" r="18"/><circle cx="523" cy="301" r="18"/><circle cx="505" cy="285" r="18"/><circle cx="505" cy="321" r="17"/></g><g fill="#f9dd79"><circle cx="595" cy="337" r="20"/><circle cx="580" cy="331" r="15"/><circle cx="610" cy="331" r="15"/><circle cx="595" cy="318" r="15"/><circle cx="595" cy="348" r="14"/></g><text x="350" y="465" text-anchor="middle" fill="#fffaf0" font-family="Georgia,serif" font-size="25">a little garden of love</text></svg>`);
-    const smallPhoto = document.getElementById('smallPhoto');
-    const largePhoto = document.getElementById('largePhoto');
-    const modal = document.getElementById('photoModal');
-    const soundButton = document.getElementById('soundButton');
-    smallPhoto.src = defaultPicture;
-    largePhoto.src = defaultPicture;
+  <div class="modal" id="photoModal"><button class="close" id="closeButton">×</button><div class="modal-card"><img id="largePhoto" alt="Badi tasveer"><p>Har phool ki khushboo ek yaad ke naam 🌷</p></div></div>
 
-    let audioContext;
-    let musicTimer;
-    let musicOn = false;
-    let noteIndex = 0;
-    const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23, 261.63, 329.63, 392, 523.25];
-    function playNote() {
-      if (!audioContext || !musicOn) return;
-      const now = audioContext.currentTime;
-      const osc = audioContext.createOscillator();
-      const volume = audioContext.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = notes[noteIndex++ % notes.length];
-      volume.gain.setValueAtTime(0.0001, now);
-      volume.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
-      volume.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
-      osc.connect(volume);
-      volume.connect(audioContext.destination);
-      osc.start(now);
-      osc.stop(now + 1.4);
-    }
-    async function setMusic(enabled) {
-      musicOn = enabled;
-      if (enabled) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) { soundButton.textContent = '🎵 Is browser mein music available nahi'; musicOn = false; return; }
-        audioContext ||= new AudioContextClass();
-        if (audioContext.state === 'suspended') await audioContext.resume();
-        playNote();
-        musicTimer = window.setInterval(playNote, 720);
-        soundButton.textContent = '🎵 Music band karein';
-      } else {
-        window.clearInterval(musicTimer);
-        soundButton.textContent = '🔈 Music chalu karein';
-      }
-      soundButton.setAttribute('aria-pressed', String(musicOn));
-    }
-    function openPhoto() {
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.getElementById('closeButton').focus();
-      if (!musicOn) setMusic(true);
-    }
-    function closePhoto() {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.getElementById('photoButton').focus();
-    }
-    document.getElementById('photoButton').addEventListener('click', openPhoto);
-    document.getElementById('closeButton').addEventListener('click', closePhoto);
-    modal.addEventListener('click', event => { if (event.target === modal) closePhoto(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) closePhoto(); });
-    soundButton.addEventListener('click', () => setMusic(!musicOn));
-    document.getElementById('uploadButton').addEventListener('click', () => document.getElementById('photoInput').click());
-    document.getElementById('photoInput').addEventListener('change', event => {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { smallPhoto.src = reader.result; largePhoto.src = reader.result; };
-      reader.readAsDataURL(file);
-    });
+  <script>
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450"><defs><linearGradient id="g" y2="1"><stop stop-color="#d7e3dc"/><stop offset="1" stop-color="#ecc8aa"/></linearGradient></defs><rect width="600" height="450" fill="url(#g)"/><circle cx="430" cy="120" r="55" fill="#fff1ad"/><path d="M0 310Q150 250 300 320T600 300V450H0" fill="#879d67"/><g fill="#d25a78"><circle cx="150" cy="260" r="35"/><circle cx="115" cy="250" r="26"/><circle cx="185" cy="250" r="26"/><circle cx="150" cy="215" r="28"/></g><g fill="#f1c36d"><circle cx="380" cy="300" r="30"/><circle cx="350" cy="290" r="22"/><circle cx="410" cy="290" r="22"/><circle cx="380" cy="270" r="23"/></g><text x="300" y="400" text-anchor="middle" fill="#fff" font-family="Georgia" font-size="30">A little garden of love</text></svg>`;
+    const defaultPhoto='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+    const small=document.getElementById('smallPhoto'),large=document.getElementById('largePhoto');small.src=large.src=defaultPhoto;
+    const modal=document.getElementById('photoModal');
+    document.getElementById('photoButton').onclick=()=>{modal.classList.add('open');if(!musicOn)setMusic(true)};
+    document.getElementById('closeButton').onclick=()=>modal.classList.remove('open');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+    document.getElementById('uploadButton').onclick=()=>document.getElementById('photoInput').click();
+    document.getElementById('photoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{small.src=large.src=r.result};r.readAsDataURL(f)};
+    let ctx,timer,musicOn=false,index=0;const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
+    async function setMusic(on){musicOn=on;if(on){ctx||=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')await ctx.resume();play();timer=setInterval(play,700);document.getElementById('soundButton').textContent='♫ Music band karein'}else{clearInterval(timer);document.getElementById('soundButton').textContent='♫ Music chalu karein'}}
+    function play(){if(!musicOn)return;const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.type='sine';o.frequency.value=notes[index++%notes.length];g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.055,n+.08);g.gain.exponentialRampToValueAtTime(.0001,n+1.2);o.connect(g);g.connect(ctx.destination);o.start(n);o.stop(n+1.3)}
+    document.getElementById('soundButton').onclick=()=>setMusic(!musicOn);
   </script>
 </body>
 </html>
